@@ -1304,6 +1304,21 @@ html .caps .cap:first-child .c{align-items:flex-start!important;text-align:left!
 a,button{touch-action:manipulation}
 /* reviews: keep the long card strip on its own layer, so a slide starts at once instead of first preparing the layer */
 .rv-track{will-change:transform}
+/* phones, promo tiles: the right-hand text takes all the room left by the label, so longer translations wrap instead of overlapping */
+@media (max-width:640px){
+  html .caps .cap .k{flex:0 0 auto}
+  html .caps .cap .c{flex:1 1 0;min-width:0}
+  html .caps .cap .c b{max-width:none;overflow-wrap:break-word;hyphens:auto}
+}
+/* brand cards in a row: logo / text / tags rows are shared by the three cards (subgrid), so texts and tags start on one line */
+@media (min-width:961px){
+  .prt-grid{grid-auto-rows:auto}
+  .prt{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:20px}
+  .prt svg{justify-self:start;align-self:center}
+  .prt .tags{margin-top:0;align-self:start}
+}
+/* the 2nd tile's title is set to wrap word-by-word for the English "Deposit / bonuses"; other languages wrap naturally */
+html:not([lang="en"]) .caps .cap:nth-child(2) .c b{width:auto!important}
 </style>
 </head>
 <body>
@@ -1313,11 +1328,11 @@ a,button{touch-action:manipulation}
   <div class="top-in wrap">
     <a class="logo" href="#top" aria-label="R2D Partners home"><img src="img/logo.png" alt="R2D Partners"></a>
     <nav aria-label="Main">
-      <a href="#partners">Exclusive partners</a><a href="#esports">Esports</a><a href="#benefits">Advantages</a><a href="#reviews">Testimonials</a><a href="#contact">Contacts</a>
+      <a href="#partners" data-i18n="nav.partners">Exclusive partners</a><a href="#esports" data-i18n="nav.esports">Esports</a><a href="#benefits" data-i18n="nav.benefits">Advantages</a><a href="#reviews" data-i18n="nav.reviews">Testimonials</a><a href="#contact" data-i18n="nav.contacts">Contacts</a>
     </nav>
     <div class="top-act">
-      <a class="login" href="https://r2d.partners/" target="_blank" rel="noopener">Login</a>
-      <a class="signup" href="https://r2d.partners/" target="_blank" rel="noopener">Sign Up</a>
+      <a class="login" href="https://r2d.partners/" target="_blank" rel="noopener" data-i18n="act.login">Login</a>
+      <a class="signup" href="https://r2d.partners/" target="_blank" rel="noopener" data-i18n="act.signup">Sign Up</a>
       <div class="lang-dd">
         <button class="lang-btn" type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><img class="flag" src="img/flags/en.svg" alt=""><b id="langCode">EN</b><i>▾</i></button>
         <ul class="lang-list" id="langList" role="listbox" hidden></ul>
@@ -1326,9 +1341,9 @@ a,button{touch-action:manipulation}
     <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
   <div class="mnav" id="mnav" hidden>
-    <nav aria-label="Mobile"><a href="#partners">Exclusive partners</a><a href="#esports">Esports</a><a href="#benefits">Advantages</a><a href="#reviews">Testimonials</a><a href="#contact">Contacts</a></nav>
-    <div class="mnav-lang"><small>Language</small><div id="mnavLang"></div></div>
-    <div class="mnav-act"><a class="m-signup" href="https://r2d.partners/" target="_blank" rel="noopener">Sign Up</a><a class="m-login" href="https://r2d.partners/" target="_blank" rel="noopener">Login</a></div>
+    <nav aria-label="Mobile"><a href="#partners" data-i18n="nav.partners">Exclusive partners</a><a href="#esports" data-i18n="nav.esports">Esports</a><a href="#benefits" data-i18n="nav.benefits">Advantages</a><a href="#reviews" data-i18n="nav.reviews">Testimonials</a><a href="#contact" data-i18n="nav.contacts">Contacts</a></nav>
+    <div class="mnav-lang"><small data-i18n="m.lang">Language</small><div id="mnavLang"></div></div>
+    <div class="mnav-act"><a class="m-signup" href="https://r2d.partners/" target="_blank" rel="noopener" data-i18n="act.signup">Sign Up</a><a class="m-login" href="https://r2d.partners/" target="_blank" rel="noopener" data-i18n="act.login">Login</a></div>
     <div class="mnav-soc"><a href="mailto:affiliates@r2d.partners" aria-label="Email"><img src="img/soc/mail.svg" alt=""></a><a href="https://www.linkedin.com/company/r2d-partners/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/soc/linkedin.svg" alt=""></a><a href="https://t.me/r2d_partners_eng" target="_blank" rel="noopener" aria-label="Telegram"><img src="img/soc/telegram.svg" alt=""></a><a href="https://instagram.com/r2d_prtnrs" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/soc/instagram.svg" alt=""></a></div>
   </div>
 </header>
@@ -1338,14 +1353,14 @@ a,button{touch-action:manipulation}
 <section class="hero">
   <div class="hero-grid wrap">
     <div class="hero-txt">
-      <span class="chip-eb">Affiliate program</span>
+      <span class="chip-eb" data-i18n="hero.chip">Affiliate program</span>
       <h1 class="h1"><span><b>Future</b></span><span><b><em>forward</em></b></span><span><b>affiliations</b></span></h1>
-      <p>R2D Partners — your trusted multi-brand affiliate program for betting and casino products.</p>
-      <a class="btn" href="https://r2d.partners/" target="_blank" rel="noopener" style="align-self:flex-start">Register now</a>
+      <p data-i18n="hero.p">R2D Partners — your trusted multi-brand affiliate program for betting and casino products.</p>
+      <a class="btn" href="https://r2d.partners/" target="_blank" rel="noopener" style="align-self:flex-start" data-i18n="hero.cta">Register now</a>
       <div class="offers">
-        <a class="offer glass" href="#contact"><b>CPA</b><span>up to 500$</span></a>
-        <a class="offer glass" href="#contact"><b>RevShare</b><span>up to 50%</span></a>
-        <a class="offer glass" href="#contact"><b>Hybrid</b><span>on request</span></a>
+        <a class="offer glass" href="#contact"><b>CPA</b><span data-i18n="offer.cpa">up to 500$</span></a>
+        <a class="offer glass" href="#contact"><b>RevShare</b><span data-i18n="offer.rs">up to 50%</span></a>
+        <a class="offer glass" href="#contact"><b data-i18n="offer.hybrid">Hybrid</b><span data-i18n="offer.req">on request</span></a>
       </div>
     </div>
     <video class="hero-art" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="3D R2D letters wrapped in a ribbon with LEON, TWIN and Slott logos"><source media="(max-width:640px)" src="img/hero-m-av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source media="(max-width:640px)" src="img/hero-m-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L90.90"'><source media="(max-width:640px)" src="img/hero-m.mp4" type="video/mp4"><source src="img/hero-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="img/hero-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'><source src="img/hero.mp4" type="video/mp4"></video>
@@ -1355,12 +1370,12 @@ a,button{touch-action:manipulation}
 <!-- BENEFITS -->
 <section class="sec" id="benefits">
   <div class="wrap">
-    <div class="head"><span class="chip-eb">Why R2D</span><h2 class="h2">Benefits<br class="br-m"> of<br class="br-d"> working<br class="br-m"> <em>with us</em></h2></div>
+    <div class="head"><span class="chip-eb" data-i18n="ben.chip">Why R2D</span><h2 class="h2" data-i18n="ben.h2">Benefits<br class="br-m"> of<br class="br-d"> working<br class="br-m"> <em>with us</em></h2></div>
     <div class="ben-grid stag">
-      <article class="ben glass"><img src="img/b1.webp" alt="Lime glass wallet with silver coins" loading="lazy" decoding="async"><small>01</small><h3>Payments</h3><p>2 times a month</p></article>
-      <article class="ben glass"><img src="img/b2.webp" alt="Silver and lime circular arrows" loading="lazy" decoding="async"><small>02</small><h3>High &amp; sustainable</h3><p>conversion rates</p></article>
-      <article class="ben glass"><img src="img/b3.webp" alt="Silver Bitcoin coins with lime symbols" loading="lazy" decoding="async"><small>03</small><h3>Crypto</h3><p>payment methods</p></article>
-      <article class="ben glass"><img src="img/b4.webp" alt="Lime and silver puzzle pieces fitting together" loading="lazy" decoding="async"><small>04</small><h3>Self-service platform</h3><p>with detailed data and analytics</p></article>
+      <article class="ben glass"><img src="img/b1.webp" alt="Lime glass wallet with silver coins" loading="lazy" decoding="async"><small>01</small><h3 data-i18n="ben1.h">Payments</h3><p data-i18n="ben1.p">2 times a month</p></article>
+      <article class="ben glass"><img src="img/b2.webp" alt="Silver and lime circular arrows" loading="lazy" decoding="async"><small>02</small><h3 data-i18n="ben2.h">High &amp; sustainable</h3><p data-i18n="ben2.p">conversion rates</p></article>
+      <article class="ben glass"><img src="img/b3.webp" alt="Silver Bitcoin coins with lime symbols" loading="lazy" decoding="async"><small>03</small><h3 data-i18n="ben3.h">Crypto</h3><p data-i18n="ben3.p">payment methods</p></article>
+      <article class="ben glass"><img src="img/b4.webp" alt="Lime and silver puzzle pieces fitting together" loading="lazy" decoding="async"><small>04</small><h3 data-i18n="ben4.h">Self-service platform</h3><p data-i18n="ben4.p">with detailed data and analytics</p></article>
     </div>
   </div>
 </section>
@@ -1368,14 +1383,14 @@ a,button{touch-action:manipulation}
 <!-- 18 YEARS -->
 <section class="sec yrs" id="about">
   <div class="wrap">
-    <div class="head" style="margin-bottom:48px"><span class="chip-eb">About us</span></div>
+    <div class="head" style="margin-bottom:48px"><span class="chip-eb" data-i18n="about.chip">About us</span></div>
     <div class="ycard reveal">
-      <div class="yc title"><h2 class="h2">18 years<br><em>in business</em></h2></div>
-      <div class="yc since">Since 2007</div>
-      <div class="yc about"><p>R2D masterfully blends the expertise and prestige of renowned brands, creating a legacy that, over the years, has captivated and earned the unwavering loyalty of thousands of players and partners alike.</p></div>
-      <div class="yc stat" style="border-top-width:1px"><div class="num"><span data-count="2">2</span><sup>×</sup></div><p>payouts every month</p></div>
-      <div class="yc stat s1"><div class="num"><span data-count="15">15</span><sup>+</sup></div><p>GEOs with active traffic</p></div>
-      <div class="yc stat s2"><div class="num"><span data-count="3">3</span></div><p>exclusive brands: LEON, TWIN, SLOTT</p></div>
+      <div class="yc title"><h2 class="h2" data-i18n="about.h2">18 years<br><em>in business</em></h2></div>
+      <div class="yc since" data-i18n="about.since">Since 2007</div>
+      <div class="yc about"><p data-i18n="about.p">R2D masterfully blends the expertise and prestige of renowned brands, creating a legacy that, over the years, has captivated and earned the unwavering loyalty of thousands of players and partners alike.</p></div>
+      <div class="yc stat" style="border-top-width:1px"><div class="num"><span data-count="2">2</span><sup>×</sup></div><p data-i18n="stat.pay">payouts every month</p></div>
+      <div class="yc stat s1"><div class="num"><span data-count="15">15</span><sup>+</sup></div><p data-i18n="stat.geo">GEOs with active traffic</p></div>
+      <div class="yc stat s2"><div class="num"><span data-count="3">3</span></div><p data-i18n="stat.brands">exclusive brands: LEON, TWIN, SLOTT</p></div>
       <div class="yc stat vis"></div>
       <img class="balloon" src="img/balloon18.webp" alt="Silver-violet balloon digits 18 with the R2D logo" loading="lazy" decoding="async">
     </div>
@@ -1388,11 +1403,11 @@ a,button{touch-action:manipulation}
 <!-- PARTNERS -->
 <section class="sec" id="partners">
   <div class="wrap">
-    <div class="head"><span class="chip-eb">Our brands</span><h2 class="h2"><em>Exclusive</em> partners</h2></div>
+    <div class="head"><span class="chip-eb" data-i18n="prt.chip">Our brands</span><h2 class="h2" data-i18n="prt.h2"><em>Exclusive</em> partners</h2></div>
     <div class="prt-grid stag">
-      <article class="prt glass"><svg data-logo="leon" role="img" aria-label="LEON"></svg><p>A trusted brand with a long history in the market, offering a loyalty program, weekly cashback, jackpots, and daily tournaments.</p><div class="tags"><span>SEO</span><span>PPC</span><span>UAC</span><span>FB</span><span>15+ GEOs</span></div></article>
-      <article class="prt glass"><svg data-logo="twin" role="img" aria-label="TWIN"></svg><p>A diverse range of popular gambling games and multiple payment options, including EUR and crypto. Dedicated Android app.</p><div class="tags"><span>Casino</span><span>EUR</span><span>Crypto</span><span>Android app</span></div></article>
-      <article class="prt glass"><svg class="slott" data-logo="slott" role="img" aria-label="Slott"></svg><p>Community-driven gaming with player rewards: 10,000+ games from 200 providers, own games, Sportsbook and Live Casino.</p><div class="tags"><span>10,000+ games</span><span>Sportsbook</span><span>Live Casino</span></div></article>
+      <article class="prt glass"><svg data-logo="leon" role="img" aria-label="LEON"></svg><p data-i18n="prt.leon">A trusted brand with a long history in the market, offering a loyalty program, weekly cashback, jackpots, and daily tournaments.</p><div class="tags"><span>SEO</span><span>PPC</span><span>UAC</span><span>FB</span><span data-i18n="tag.geos">15+ GEOs</span></div></article>
+      <article class="prt glass"><svg data-logo="twin" role="img" aria-label="TWIN"></svg><p data-i18n="prt.twin">A diverse range of popular gambling games and multiple payment options, including EUR and crypto. Dedicated Android app.</p><div class="tags"><span data-i18n="tag.casino">Casino</span><span>EUR</span><span data-i18n="tag.crypto">Crypto</span><span data-i18n="tag.app">Android app</span></div></article>
+      <article class="prt glass"><svg class="slott" data-logo="slott" role="img" aria-label="Slott"></svg><p data-i18n="prt.slott">Community-driven gaming with player rewards: 10,000+ games from 200 providers, own games, Sportsbook and Live Casino.</p><div class="tags"><span data-i18n="tag.games">10,000+ games</span><span data-i18n="tag.sportsbook">Sportsbook</span><span data-i18n="tag.live">Live Casino</span></div></article>
     </div>
   </div>
 </section>
@@ -1403,14 +1418,14 @@ a,button{touch-action:manipulation}
     <div class="head" style="margin-bottom:24px"><span class="chip-eb">LEON Esports</span></div>
     <div class="esp">
       <div class="esp-art" id="lionArt"><img src="img/lion.webp" alt="LEON esports emblem: lion with headset in a neon shield" loading="lazy" decoding="async"></div>
-      <div class="esp-txt reveal"><h2 class="h2">Time-tested <em>esports</em><br>excellence</h2><p>With more than 17 years in business, LEON forged and maintained partnerships with global-scale brands and earned the trust of countless players and esports fans worldwide.</p><div class="esp-bet"><h3>Bet with <em>the upper</em> hand</h3><p>LEON's top priority is to keep its players entertained. Constantly changing promotions contribute to the high retention and conversion rate.<span class="disp"> At the users' disposal are multiple bonuses, events, and promotions:</span></p></div></div>
+      <div class="esp-txt reveal"><h2 class="h2" data-i18n="esp.h2">Time-tested <em>esports</em><br>excellence</h2><p data-i18n="esp.p">With more than 17 years in business, LEON forged and maintained partnerships with global-scale brands and earned the trust of countless players and esports fans worldwide.</p><div class="esp-bet"><h3 data-i18n="esp.h3">Bet with <em>the upper</em> hand</h3><p data-i18n="esp.bet">LEON's top priority is to keep its players entertained. Constantly changing promotions contribute to the high retention and conversion rate.<span class="disp"> At the users' disposal are multiple bonuses, events, and promotions:</span></p></div></div>
     </div>
-  <div id="promotions" class="esp-caps"><p class="esp-disp">At the users' disposal are multiple bonuses, events, and promotions:</p><div class="caps stag" id="caps">
-      <article class="cap on" tabindex="0"><span class="n">01</span><span class="k">Prize</span><div class="c"><b>Esports tournaments</b><span>with rewarding prizes</span></div></article>
-      <article class="cap" tabindex="0"><span class="n">02</span><span class="k">Bonus</span><div class="c"><b>Deposit bonuses</b><span>for esports</span></div></article>
-      <article class="cap" tabindex="0"><span class="n">03</span><span class="k">Draw</span><div class="c"><b>Giveaways</b><span>and prize draws</span></div></article>
-      <article class="cap" tabindex="0"><span class="n">04</span><span class="k">Boost</span><div class="c"><b>Odds Boosts</b><span>for specific GEOs</span></div></article>
-      <article class="cap" tabindex="0"><span class="n">05</span><span class="k">Free</span><div class="c"><b>Free Bets</b><span>on selected sports</span></div></article></div>
+  <div id="promotions" class="esp-caps"><p class="esp-disp" data-i18n="esp.disp">At the users' disposal are multiple bonuses, events, and promotions:</p><div class="caps stag" id="caps">
+      <article class="cap on" tabindex="0"><span class="n">01</span><span class="k" data-i18n="cap1.k">Prize</span><div class="c"><b data-i18n="cap1.b">Esports tournaments</b><span data-i18n="cap1.s">with rewarding prizes</span></div></article>
+      <article class="cap" tabindex="0"><span class="n">02</span><span class="k" data-i18n="cap2.k">Bonus</span><div class="c"><b data-i18n="cap2.b">Deposit bonuses</b><span data-i18n="cap2.s">for esports</span></div></article>
+      <article class="cap" tabindex="0"><span class="n">03</span><span class="k" data-i18n="cap3.k">Draw</span><div class="c"><b data-i18n="cap3.b">Giveaways</b><span data-i18n="cap3.s">and prize draws</span></div></article>
+      <article class="cap" tabindex="0"><span class="n">04</span><span class="k" data-i18n="cap4.k">Boost</span><div class="c"><b data-i18n="cap4.b">Odds Boosts</b><span data-i18n="cap4.s">for specific GEOs</span></div></article>
+      <article class="cap" tabindex="0"><span class="n">05</span><span class="k" data-i18n="cap5.k">Free</span><div class="c"><b data-i18n="cap5.b">Free Bets</b><span data-i18n="cap5.s">on selected sports</span></div></article></div>
   </div>
 </section>
 
@@ -1419,7 +1434,7 @@ a,button{touch-action:manipulation}
 <!-- MARKETS -->
 <section class="sec" id="markets">
   <div class="wrap">
-    <div class="head center"><span class="chip-eb">Where we work</span><h2 class="h2"><em>Available</em> markets</h2></div>
+    <div class="head center"><span class="chip-eb" data-i18n="mk.chip">Where we work</span><h2 class="h2" data-i18n="mk.h2"><em>Available</em> markets</h2></div>
     <div class="mk-rows" id="mkRows"></div>
     <div class="globe-wrap reveal">
       <div class="globe" id="globe"><div class="globe-tip" id="globeTip" hidden></div></div>
@@ -1431,7 +1446,7 @@ a,button{touch-action:manipulation}
 <section class="sec" id="reviews">
   <div class="wrap">
     <div class="rv-top">
-      <div class="head"><span class="chip-eb">Testimonials</span><h2 class="h2">What partners <em>say</em></h2></div>
+      <div class="head"><span class="chip-eb" data-i18n="rv.chip">Testimonials</span><h2 class="h2" data-i18n="rv.h2">What partners <em>say</em></h2></div>
       <div class="arrows"><button class="arr" id="rvPrev" type="button" aria-label="Previous review">←</button><button class="arr next" id="rvNext" type="button" aria-label="Next review">→</button></div>
     </div>
     <div class="rv"><div class="rv-track" id="rvTrack"></div></div>
@@ -1442,7 +1457,7 @@ a,button{touch-action:manipulation}
 <!-- MATERIALS -->
 <section class="sec" id="materials">
   <div class="wrap">
-    <div class="head center" style="margin-bottom:40px"><span class="chip-eb">Promo kit</span><h2 class="h2"><em>Advertising</em> materials</h2></div>
+    <div class="head center" style="margin-bottom:40px"><span class="chip-eb" data-i18n="mat.chip">Promo kit</span><h2 class="h2" data-i18n="mat.h2"><em>Advertising</em> materials</h2></div>
     <div class="mat reveal"><video id="matVideo" data-poster="img/materials-poster.webp" muted loop playsinline preload="none" aria-label="Promo creative for LEON: monkey in a jungle with a prize wheel"><source data-src="img/materials-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source data-src="img/materials-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L93.90"'><source data-src="img/materials.mp4" type="video/mp4"></video></div>
   </div>
 </section>
@@ -1451,13 +1466,13 @@ a,button{touch-action:manipulation}
 <section class="events" id="events">
   <img class="obj l" src="img/ev-star.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="obj r" src="img/ev-x.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div class="wrap">
-    <div class="head center"><span class="chip-eb">Events</span><h2 class="h2"><em>Meet</em> our managers at</h2><p>Upcoming events</p></div>
+    <div class="head center"><span class="chip-eb" data-i18n="ev.chip">Events</span><h2 class="h2" data-i18n="ev.h2"><em>Meet</em> our managers at</h2><p data-i18n="ev.p">Upcoming events</p></div>
     <div class="ev-grid stag">
-      <article class="ev glass"><span class="d">19–20.01</span><h3><a href="https://barcelona.igbaffiliate.com/exhibitor-list/floorplan" target="_blank" rel="noopener">iGB Affiliates</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>Barcelona, Spain</span></article>
-      <article class="ev glass"><span class="d">15–17.02</span><h3><a href="https://sigma.world/summits/africa/" target="_blank" rel="noopener">SiGMA Africa</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>Cape Town, South Africa</span></article>
-      <article class="ev glass"><span class="d">24–25.03</span><h3><a href="https://www.conversion-conf.com/warsaw-2027-affiliate-conference" target="_blank" rel="noopener">Conversion Conf</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>Warsaw, Poland</span></article>
-      <article class="ev glass"><span class="d">19–21.04</span><h3><a href="https://sbcevents.com/sbc-summit-europe/" target="_blank" rel="noopener">SBC Summit Europe</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>Amsterdam, The Netherlands</span></article>
-      <article class="ev glass"><span class="d">17–19.05</span><h3><a href="https://yerevan.affiliateconf.com/" target="_blank" rel="noopener">MAC 2027</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>Yerevan, Armenia</span></article>
+      <article class="ev glass"><span class="d">19–20.01</span><h3><a href="https://barcelona.igbaffiliate.com/exhibitor-list/floorplan" target="_blank" rel="noopener">iGB Affiliates</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-i18n="ev.loc1">Barcelona, Spain</span></span></article>
+      <article class="ev glass"><span class="d">15–17.02</span><h3><a href="https://sigma.world/summits/africa/" target="_blank" rel="noopener">SiGMA Africa</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-i18n="ev.loc2">Cape Town, South Africa</span></span></article>
+      <article class="ev glass"><span class="d">24–25.03</span><h3><a href="https://www.conversion-conf.com/warsaw-2027-affiliate-conference" target="_blank" rel="noopener">Conversion Conf</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-i18n="ev.loc3">Warsaw, Poland</span></span></article>
+      <article class="ev glass"><span class="d">19–21.04</span><h3><a href="https://sbcevents.com/sbc-summit-europe/" target="_blank" rel="noopener">SBC Summit Europe</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-i18n="ev.loc4">Amsterdam, The Netherlands</span></span></article>
+      <article class="ev glass"><span class="d">17–19.05</span><h3><a href="https://yerevan.affiliateconf.com/" target="_blank" rel="noopener">MAC 2027</a></h3><span class="loc"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-i18n="ev.loc5">Yerevan, Armenia</span></span></article>
     </div>
   </div>
 </section>
@@ -1466,30 +1481,30 @@ a,button{touch-action:manipulation}
 <section class="sec" id="contact">
   <div class="wrap">
     <div class="ct-top">
-      <div class="head"><span class="chip-eb">Let's talk</span><h2 class="h2"><em>Contact</em> our team</h2><p>Tell us about your traffic — an affiliate manager will get back to you with terms for LEON, TWIN and SLOTT.</p></div>
+      <div class="head"><span class="chip-eb" data-i18n="ct.chip">Let's talk</span><h2 class="h2" data-i18n="ct.h2"><em>Contact</em> our team</h2><p data-i18n="ct.p">Tell us about your traffic — an affiliate manager will get back to you with terms for LEON, TWIN and SLOTT.</p></div>
       <div class="ct-art" aria-hidden="true"><img class="env" src="img/envelope.webp" alt="" loading="lazy" decoding="async"><img class="d1" src="img/deco-plane.webp" alt="" loading="lazy" decoding="async"><img class="d2" src="img/deco-chat.webp" alt="" loading="lazy" decoding="async"><img class="d3" src="img/deco-spark.webp" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div class="ct-body">
       <div>
         <ul class="ct-list">
-          <li><small>Media buying · Influence · Social</small><a href="mailto:digital@r2d.partners">digital@r2d.partners</a></li>
-          <li><small>Affiliate managers</small><a href="mailto:affiliates@r2d.partners">affiliates@r2d.partners</a></li>
+          <li><small data-i18n="ct.l1">Media buying · Influence · Social</small><a href="mailto:digital@r2d.partners">digital@r2d.partners</a></li>
+          <li><small data-i18n="ct.l2">Affiliate managers</small><a href="mailto:affiliates@r2d.partners">affiliates@r2d.partners</a></li>
           <li><small>Telegram</small><a href="https://t.me/R2D_affiliates" target="_blank" rel="noopener">@R2D_affiliates</a></li>
         </ul>
       </div>
       <form class="form glass" id="ctForm" novalidate>
-        <div class="topics"><span class="f-l">I'm interested in</span>
+        <div class="topics"><span class="f-l" data-i18n="f.int">I'm interested in</span>
           <div class="topic-row" role="group" aria-label="Topic">
-            <button class="topic" type="button" aria-pressed="true">Affiliate program</button><button class="topic" type="button" aria-pressed="false">Media buying</button><button class="topic" type="button" aria-pressed="false">Influence</button><button class="topic" type="button" aria-pressed="false">Partnership</button>
+            <button class="topic" type="button" aria-pressed="true" data-i18n="f.t1">Affiliate program</button><button class="topic" type="button" aria-pressed="false" data-i18n="f.t2">Media buying</button><button class="topic" type="button" aria-pressed="false" data-i18n="f.t3">Influence</button><button class="topic" type="button" aria-pressed="false" data-i18n="f.t4">Partnership</button>
           </div>
         </div>
         <div class="f-row">
-          <label class="field"><span class="f-l">Name</span><input id="fName" name="name" autocomplete="name" placeholder="Your name" required></label>
+          <label class="field"><span class="f-l" data-i18n="f.name">Name</span><input id="fName" name="name" autocomplete="name" placeholder="Your name" data-i18n-ph="ph.name" required></label>
           <label class="field"><span class="f-l">Telegram</span><input id="fTg" name="tg" placeholder="@username"></label>
-          <label class="field"><span class="f-l">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></label>
+          <label class="field"><span class="f-l" data-i18n="f.email">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></label>
         </div>
-        <label class="field"><span class="f-l">Message</span><textarea id="fMsg" name="msg" rows="3" placeholder="Traffic sources, GEOs, volumes…"></textarea></label>
-        <div class="f-foot"><small>By sending the form you agree to the <a href="terms.html" target="_blank">Terms &amp; conditions</a></small><button class="btn arrow" type="submit">Send message <span>↗</span></button></div>
+        <label class="field"><span class="f-l" data-i18n="f.msg">Message</span><textarea id="fMsg" name="msg" rows="3" placeholder="Traffic sources, GEOs, volumes…" data-i18n-ph="ph.msg"></textarea></label>
+        <div class="f-foot"><small data-i18n="f.agree">By sending the form you agree to the <a href="terms.html" target="_blank">Terms &amp; conditions</a></small><button class="btn arrow" type="submit" data-i18n="f.send">Send message <span>↗</span></button></div>
         <p class="f-ok" id="ctOk" aria-live="polite"></p>
       </form>
     </div>
@@ -1501,13 +1516,14 @@ a,button{touch-action:manipulation}
   <div class="foot-in wrap">
     <div class="f-top">
       <div class="f-brand"><img class="lg" src="img/logo.png" alt="R2D Partners" loading="lazy" decoding="async"><img class="cr" src="img/crypto.png" alt="Bitcoin and Tether payouts" loading="lazy" decoding="async"></div>
-      <nav class="f-nav" aria-label="Footer"><a href="#partners">Exclusive partners</a><a href="#benefits">Advantages</a><a href="#reviews">Testimonials</a><a href="#contact">Contacts</a></nav>
+      <nav class="f-nav" aria-label="Footer"><a href="#partners" data-i18n="nav.partners">Exclusive partners</a><a href="#benefits" data-i18n="nav.benefits">Advantages</a><a href="#reviews" data-i18n="nav.reviews">Testimonials</a><a href="#contact" data-i18n="nav.contacts">Contacts</a></nav>
       <div class="f-soc"><a href="https://instagram.com/r2d_prtnrs" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/soc/instagram.svg" alt="" loading="lazy" decoding="async"></a><a href="https://t.me/r2d_partners_eng" target="_blank" rel="noopener" aria-label="Telegram"><img src="img/soc/telegram.svg" alt="" loading="lazy" decoding="async"></a><a href="https://www.linkedin.com/company/r2d-partners/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/soc/linkedin.svg" alt="" loading="lazy" decoding="async"></a><a href="mailto:affiliates@r2d.partners" aria-label="Email"><img src="img/soc/mail.svg" alt="" loading="lazy" decoding="async"></a></div>
     </div>
-    <div class="f-bot"><span>© 2026 R2D Partners. All rights reserved</span><div><a href="#contact">Contact us for special offers</a><a href="terms.html" target="_blank">Terms &amp; conditions</a></div></div>
+    <div class="f-bot"><span data-i18n="foot.copy">© 2026 R2D Partners. All rights reserved</span><div><a href="#contact" data-i18n="foot.special">Contact us for special offers</a><a href="terms.html" target="_blank" data-i18n="foot.terms">Terms &amp; conditions</a></div></div>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const restart=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
@@ -1531,7 +1547,10 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
   function render(){list.innerHTML=L.map(([f,n,c])=>'<li><button type="button" role="option" aria-selected="'+(c===cur)+'" data-l="'+c+'"><img class="flag" src="img/flags/'+f+'" alt="" loading="lazy" decoding="async">'+n+'<b>'+c+'</b></button></li>').join('')}
   render();const open=v=>{list.hidden=!v;btn.setAttribute('aria-expanded',v)};
   btn.onclick=e=>{e.stopPropagation();open(list.hidden)};
-  list.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;cur=b.dataset.l;const it=L.find(x=>x[2]===cur);btn.querySelector('.flag').src='img/flags/'+it[0];$('#langCode').textContent=cur;render();open(false)};
+  // pick a language: flag + code in the button, texts from i18n.js; ?lang=xx in the address opens the page in that language
+  const pick=c=>{const it=L.find(x=>x[2]===c);if(!it)return;cur=c;btn.querySelector('.flag').src='img/flags/'+it[0];$('#langCode').textContent=cur;render();if(window.r2dSetLang)window.r2dSetLang(c)};
+  list.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;pick(b.dataset.l);open(false)};
+  const q=(new URLSearchParams(location.search).get('lang')||'').toUpperCase();if(q&&q!=='EN')pick(q);
   document.addEventListener('click',()=>open(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)})})();
 // lion tilt
 (function(){const a=$('#lionArt');if(!a||reduce)return;const img=a.querySelector('img');
@@ -1542,6 +1561,13 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
   const loop=()=>{clearInterval(t);if(!reduce)t=setInterval(()=>set((k+1)%cs.length),3500)};
   cs.forEach((c,i)=>{c.addEventListener('pointerenter',()=>{clearInterval(t);set(i)});c.addEventListener('focus',()=>{clearInterval(t);set(i)})});
   $('#caps').addEventListener('pointerleave',loop);loop()})();
+// About stats: labels sit at the bottom of their cells; in each row they get the height of the tallest one,
+// so their first lines are on the same level whatever the language (labels take 1–4 lines)
+(function(){const ps=$$('.yc.stat p');if(!ps.length)return;
+  const fit=()=>{ps.forEach(p=>{p.style.minHeight=''});const rows={};
+    ps.forEach(p=>{const t=Math.round(p.closest('.yc').getBoundingClientRect().top);(rows[t]=rows[t]||[]).push(p)});
+    Object.values(rows).forEach(g=>{if(g.length<2)return;const h=Math.max(...g.map(p=>p.getBoundingClientRect().height));g.forEach(p=>{p.style.minHeight=h+'px'})})};
+  fit();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,100)});document.addEventListener('r2d:lang',fit);if(document.fonts)document.fonts.ready.then(fit)})();
 // count-up for stats
 (function(){const ns=$$('[data-count]');if(reduce)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now();
   const step=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}),{threshold:.4});ns.forEach(n=>io.observe(n))})();
@@ -1588,16 +1614,19 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
     TZ:{id:'834',n:'Tanzania',b:['LEON']},RU:{id:'643',n:'Russia',b:['LEON','TWIN','SLOTT']},IT:{id:'380',n:'Italy',b:['LEON','SLOTT']}};
   const ROWS=[['LEON','leon',['AU','NZ','PT','GR','BR','PL','DE','TR','TZ','RU','IT']],['TWIN','twin',['PT','GR','DE','AU','RU']],['SLOTT','slott',['IT','PT','DE','RU']]];
   const byId={};Object.entries(GEO).forEach(([c,v])=>byId[v.id]=c);
+  // country name in the page language (the browser knows them all); English from GEO when there is no translation
+  const cname=c=>{const l=window.r2dHtmlLang?window.r2dHtmlLang():'en';if(l==='en')return GEO[c].n;try{return new Intl.DisplayNames([l],{type:'region'}).of(c)||GEO[c].n}catch(_){return GEO[c].n}};
   let brand='All',hover=null,sel=null;
   const active=c=>c&&GEO[c]&&(brand==='All'||GEO[c].b.includes(brand));
   const rows=$('#mkRows');
-  const ALLC=[...new Set(ROWS.flatMap(r=>r[2]))];rows.innerHTML='<div class="mk-bar"><div class="mk-tabs" role="group" aria-label="Brand"><button class="mk-brand all" type="button" data-b="All" aria-pressed="true">All</button>'+ROWS.map(([B,k,list])=>'<button class="mk-brand '+k+'" type="button" data-b="'+B+'" aria-pressed="false" aria-label="Show '+B+' markets"><svg viewBox="'+LOGOS[k].vb+'" fill="currentColor">'+LOGOS[k].d+'</svg><sup>'+list.length+'</sup></button>').join('')+'</div><div class="mk-chips">'+ALLC.map(c=>'<button class="gc" type="button" data-c="'+c+'" aria-pressed="false" title="'+GEO[c].n+'">'+c+'</button>').join('')+'</div></div>';
+  const ALLC=[...new Set(ROWS.flatMap(r=>r[2]))];rows.innerHTML='<div class="mk-bar"><div class="mk-tabs" role="group" aria-label="Brand"><button class="mk-brand all" type="button" data-b="All" aria-pressed="true">All</button>'+ROWS.map(([B,k,list])=>'<button class="mk-brand '+k+'" type="button" data-b="'+B+'" aria-pressed="false" aria-label="Show '+B+' markets"><svg viewBox="'+LOGOS[k].vb+'" fill="currentColor">'+LOGOS[k].d+'</svg><sup>'+list.length+'</sup></button>').join('')+'</div><div class="mk-chips">'+ALLC.map(c=>'<button class="gc" type="button" data-c="'+c+'" aria-pressed="false" title="'+cname(c)+'">'+c+'</button>').join('')+'</div></div>';
   // hover previews only for a real mouse: on touch, pointerenter/leave fire around every tap and would double-trigger the animation
   const isMouse=e=>e.pointerType==='mouse';
   function syncChips(){$$('.gc').forEach(b=>{const c=b.dataset.c;b.setAttribute('aria-pressed',c===sel);b.classList.toggle('hov',c===hover&&c!==sel);b.classList.toggle('dim',!active(c))});$$('.mk-brand').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===brand))}
   $$('.mk-brand').forEach(b=>b.onclick=()=>{brand=b.dataset.b==='All'||brand===b.dataset.b?'All':b.dataset.b;if(sel&&!active(sel)){sel=null;$('#globeTip').hidden=true}syncChips();if(window.__mapDraw)window.__mapDraw()});
   $$('.gc').forEach(b=>{const c=b.dataset.c;b.onclick=()=>window.__mapSelect&&window.__mapSelect(sel===c?null:c,true);b.onpointerenter=e=>isMouse(e)&&window.__mapHover&&window.__mapHover(c);b.onpointerleave=e=>isMouse(e)&&window.__mapHover&&window.__mapHover(null)});
   function card(){syncChips()}
+  document.addEventListener('r2d:lang',()=>$$('.gc').forEach(b=>{b.title=cname(b.dataset.c)}));
   syncChips();
   // flat interactive map with pins. Its libraries (d3, topojson, world shapes ~120 KB) load only when
   // the map comes near the screen, so they don't slow down the first paint of the page
@@ -1644,7 +1673,7 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
   const PIN={RU:[45,56],NZ:[172.5,-41.5],AU:[134,-25],PT:[-8.2,39.6],IT:[12.6,42.6],GR:[22.2,39.4],TR:[34,39.2],DE:[10.4,51.2],PL:[19.4,52.1],BR:[-51,-10],TZ:[35,-6.3]};
   const pinG=svg.append('g').attr('class','pins');
   const pins=pinG.selectAll('g').data(Object.keys(GEO).sort((a,b)=>PIN[b][1]-PIN[a][1])).join('g')
-    .attr('class','pin').attr('data-c',c=>c).attr('tabindex',0).attr('role','button').attr('aria-label',c=>GEO[c].n)
+    .attr('class','pin').attr('data-c',c=>c).attr('tabindex',0).attr('role','button').attr('aria-label',c=>cname(c))
     .attr('transform',c=>{const [x,y]=proj(PIN[c]);return `translate(${x},${y})`});
   const inner=pins.append('g').attr('class','pin-in');
   inner.append('ellipse').attr('class','pin-shadow').attr('cx',3).attr('cy',1).attr('rx',7).attr('ry',2.5);
@@ -1653,7 +1682,7 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
   inner.append('circle').attr('class','pin-dot').attr('cy',-8.5).attr('r',1.6);
   function px(c){const r=wrap.getBoundingClientRect(),k=r.width/VW,[x,y]=proj(PIN[c]);return [x*k,(y-DEPTH-1)*k-36*PIN_HI*k-8]}
   // tooltip above the pin, kept inside the map horizontally (NZ / AU sit at the very edge)
-  function showTip(c){if(!c||!active(c)){tip.hidden=true;return}const g=GEO[c];let [x,y]=px(c);tip.innerHTML=`<b>${g.n}</b><span>${g.b.join(' · ')}</span>`;tip.hidden=false;
+  function showTip(c){if(!c||!active(c)){tip.hidden=true;return}const g=GEO[c];let [x,y]=px(c);tip.innerHTML=`<b>${cname(c)}</b><span>${g.b.join(' · ')}</span>`;tip.hidden=false;
     const hw=tip.offsetWidth/2+4,W=tiltEl.clientWidth;x=Math.max(hw,Math.min(W-hw,x));tip.style.left=x+'px';tip.style.top=y+'px'}
   const isHi=c=>active(c)&&(c===hover||c===sel);
   function draw(){
@@ -1688,6 +1717,8 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
       wrap.addEventListener('pointerleave',()=>{rx=8;ry=0;setT()})}}
   draw();
 
+  // language switch: re-label pins and the open tooltip
+  document.addEventListener('r2d:lang',()=>{pins.attr('aria-label',c=>cname(c));if(sel)showTip(sel)});
   window.__mapDraw=draw;window.__mapSelect=select;window.__mapHover=c=>c?hoverIn(c):hoverOut();
   }
 })();
@@ -1703,7 +1734,8 @@ $$('[data-logo]').forEach(el=>{const L=LOGOS[el.dataset.logo];el.setAttribute('v
 (function(){
   $$('.topic').forEach(b=>b.onclick=()=>$$('.topic').forEach(x=>x.setAttribute('aria-pressed',x===b)));
   const f=$('#ctForm');f.onsubmit=e=>{e.preventDefault();let ok=true;['name','email'].forEach(n=>{const i=f.elements[n];const bad=!i.value.trim()||(n==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));i.classList.toggle('bad',bad);if(bad)ok=false});
-    $('#ctOk').textContent=ok?'Thanks! Our team will get back to you shortly.':'Please fill in your name and a valid email.';if(ok)f.reset()}})();
+    const t=window.r2dT||(k=>k==='f.ok'?'Thanks! Our team will get back to you shortly.':'Please fill in your name and a valid email.');
+    $('#ctOk').textContent=t(ok?'f.ok':'f.err');if(ok)f.reset()}})();
 // scroll reveal (content visible at rest; only blocks below the fold animate in)
 (function(){if(reduce)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.remove('pre');if(el.classList.contains('stag'))[...el.children].forEach((c,i)=>c.style.transitionDelay=(i*90)+'ms');io.unobserve(el)}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});
   $$('.reveal,.stag').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el)}})})();
