@@ -1319,6 +1319,39 @@ a,button{touch-action:manipulation}
 }
 /* the 2nd tile's title is set to wrap word-by-word for the English "Deposit / bonuses"; other languages wrap naturally */
 html:not([lang="en"]) .caps .cap:nth-child(2) .c b{width:auto!important}
+/* benefits: RU and BR have very long words in the titles — scale the titles to the card width so they stay inside */
+html:is([lang="ru"],[lang="pt-BR"]) .ben{container-type:inline-size;padding-left:20px;padding-right:20px;--tw:7.5cqi}
+html[lang="pt-BR"] .ben{--tw:8.6cqi}
+html:is([lang="ru"],[lang="pt-BR"]) .ben h3{font-size:min(clamp(20px,1.4vw,26px),var(--tw))}
+@media (max-width:640px){html:is([lang="ru"],[lang="pt-BR"]) .ben h3{font-size:min(18px,var(--tw))}}
+/* header menu: longer languages keep every item on one line */
+.top nav{align-items:center}.top nav a,.login,.signup{white-space:nowrap}
+@media (min-width:1201px) and (max-width:1260px){.top-in{gap:16px!important}html .top nav{gap:14px!important;margin-left:0!important}}
+html:not([lang="en"]) .top nav{gap:clamp(14px,1.35vw,28px);margin-left:clamp(0px,1.2vw,32px)}
+html:not([lang="en"]) .top-in{gap:24px}
+/* contact: the heading wraps before the envelope instead of going under it */
+@media (min-width:961px){#contact .ct-top .h2{max-width:64%}}
+/* promo tiles, longer languages: columns never grow past the block; where a row is too tight the text goes under the label */
+@media (min-width:961px) and (max-width:1200px){
+  html:not([lang="en"]) .caps{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}
+  html:not([lang="en"]) .caps .cap:not(:first-child){flex-wrap:wrap;gap:8px 16px}
+  html:not([lang="en"]) .caps .cap:not(:first-child) .k{margin-right:auto}
+  html:not([lang="en"]) #esports .cap:first-child .k{font-size:28px!important}
+  html:not([lang="en"]) .caps .cap:not(:first-child) .c{flex:1 1 100%;align-items:flex-start;text-align:left}
+}
+@media (min-width:641px) and (max-width:960px){
+  html:not([lang="en"]) .caps{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html:not([lang="en"]) .caps .cap:first-child .k{font-size:clamp(20px,2.9vw,32px)!important}
+  html:not([lang="en"]) .caps .cap:not(:first-child){padding-top:48px!important}
+  html:not([lang="en"]) .caps .cap:not(:first-child) .k{flex:none!important;font-size:clamp(15px,2.4vw,18px)!important}
+}
+@media (max-width:640px){html .caps{grid-template-columns:minmax(0,1fr)!important}#esports .esp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){
+  html:not([lang="en"]) .caps .cap,html:not([lang="en"]) .caps .cap:first-child{flex-wrap:wrap!important;gap:8px 12px!important}
+  html:not([lang="en"]) .caps .cap .c,html:not([lang="en"]) .caps .cap:first-child .c,html:not([lang="en"]) .caps .cap:not(:first-child) .c{flex:1 1 100%;padding-left:40px!important;align-items:flex-start!important;text-align:left!important}
+  html:not([lang="en"]) .caps .cap .c b{margin-left:0!important}
+}
+@media (max-width:359px){main .h2,#esports .esp-txt h2{font-size:24px!important}#esports .esp-bet h3{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
